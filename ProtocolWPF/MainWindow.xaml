@@ -1,0 +1,61 @@
+﻿<Window x:Class="ProtocolWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ProtocolWPF"
+        mc:Ignorable="d"
+        Title="Virtual CAN ARINC825 Simulator" Height="600" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="150"/>
+        </Grid.RowDefinitions>
+
+        <!-- Filter and Controls -->
+        <StackPanel Orientation="Horizontal" Margin="5">
+            <Label Content="Filter (ID or Data Hex):"/>
+            <TextBox x:Name="txtFilter" Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" Width="200"/>
+            <Button Content="Clear Messages" Click="ClearMessages_Click" Margin="5,0,0,0"/>
+            <Button Content="Run Test Case" Click="RunTestCase_Click" Margin="5,0,0,0"/>
+            <Button Content="Start Rx" Click="StartMessage_Click" Margin="5,0,0,0"/>
+            <Button Content="Stop Rx" Click="StopMessage_Click" Margin="5,0,0,0"/>
+        </StackPanel>
+
+        <!-- DataGrid -->
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Messages}" AutoGenerateColumns="False" SelectedItem="{Binding SelectedMessage}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Timestamp" Binding="{Binding Timestamp}" Width="150"/>
+                <DataGridTextColumn Header="ID" Binding="{Binding IDHex}" Width="100"/>
+                <DataGridTextColumn Header="DLC" Binding="{Binding DLC}" Width="50"/>
+                <DataGridTextColumn Header="Data" Binding="{Binding DataHex}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Manual Send -->
+        <GroupBox Grid.Row="2" Header="Manual Send" Margin="5">
+            <StackPanel Orientation="Horizontal">
+                <Label Content="DevClass（设备类别） (Hex):"/>
+                <TextBox x:Name="txtDevClass" Width="60"/>
+                <Label Content="SysAddr（系统/节点地址） (Hex):"/>
+                <TextBox x:Name="txtSysAddr" Width="60"/>
+                <Label Content="MsgType（报文类型） (Hex):"/>
+                <TextBox x:Name="txtMsgType" Width="60"/>
+                <Label Content="SubType（子类型） (Hex):"/>
+                <TextBox x:Name="txtSubType" Width="60"/>
+                <Label Content="Signal Type:"/>
+                <ComboBox SelectedItem="{Binding SelectedSignalType}" ItemsSource="{Binding SignalTypes}" Width="80"/>
+                <Label Content="Value:"/>
+                <TextBox x:Name="txtValue" Width="100"/>
+                <Button Content="Send" Click="SendManualMessage_Click" Margin="5,0,0,0"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Details -->
+        <GroupBox Grid.Row="3" Header="Details" Margin="5">
+            <TextBox Text="{Binding DetailsText}" IsReadOnly="True" TextWrapping="Wrap"/>
+        </GroupBox>
+    </Grid>
+</Window>

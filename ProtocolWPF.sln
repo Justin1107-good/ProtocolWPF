@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.36107.64
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProtocolWPF", "ProtocolWPF\ProtocolWPF.csproj", "{3C698A8B-31B2-4D75-8D96-4BDC0167C339}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SocketCAN", "SocketCAN", "{A2135FAF-3D10-4C7E-B219-F60926D302F5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SocketCAN.Iot.Device", "SocketCAN.Iot.Device\SocketCAN.Iot.Device.csproj", "{E68D2079-5DC1-4A4C-B260-7EEFF0064EC1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3C698A8B-31B2-4D75-8D96-4BDC0167C339}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C698A8B-31B2-4D75-8D96-4BDC0167C339}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C698A8B-31B2-4D75-8D96-4BDC0167C339}.Debug|x64.ActiveCfg = Debug|x64
+		{3C698A8B-31B2-4D75-8D96-4BDC0167C339}.Debug|x64.Build.0 = Debug|x64
+		{3C698A8B-31B2-4D75-8D96-4BDC0167C339}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C698A8B-31B2-4D75-8D96-4BDC0167C339}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C698A8B-31B2-4D75-8D96-4BDC0167C339}.Release|x64.ActiveCfg = Release|x64
+		{3C698A8B-31B2-4D75-8D96-4BDC0167C339}.Release|x64.Build.0 = Release|x64
+		{E68D2079-5DC1-4A4C-B260-7EEFF0064EC1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E68D2079-5DC1-4A4C-B260-7EEFF0064EC1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E68D2079-5DC1-4A4C-B260-7EEFF0064EC1}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{E68D2079-5DC1-4A4C-B260-7EEFF0064EC1}.Debug|x64.Build.0 = Debug|Any CPU
+		{E68D2079-5DC1-4A4C-B260-7EEFF0064EC1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E68D2079-5DC1-4A4C-B260-7EEFF0064EC1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E68D2079-5DC1-4A4C-B260-7EEFF0064EC1}.Release|x64.ActiveCfg = Release|Any CPU
+		{E68D2079-5DC1-4A4C-B260-7EEFF0064EC1}.Release|x64.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{E68D2079-5DC1-4A4C-B260-7EEFF0064EC1} = {A2135FAF-3D10-4C7E-B219-F60926D302F5}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F9BE2513-B788-40E6-8959-910857DD354E}
+	EndGlobalSection
+EndGlobal

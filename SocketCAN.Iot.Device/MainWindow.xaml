@@ -1,0 +1,45 @@
+﻿<Window x:Class="SocketCAN.Iot.Device.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SocketCAN.Iot.Device"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="150"/>
+        </Grid.RowDefinitions>
+        <!-- Manual Send -->
+        <GroupBox Grid.Row="0" Header="Manual Send" Margin="5">
+            <StackPanel Orientation="Vertical" Margin="10" Background="WhiteSmoke">
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="DevClass（设备类别） (Hex):"/>
+                    <TextBox x:Name="txtDevClass" Text="AA" Width="60" VerticalAlignment="Center"/>
+                    <Label Content="SysAddr（系统/节点地址） (Hex):"/>
+                    <TextBox x:Name="txtSysAddr" Text="01" Width="60" VerticalAlignment="Center"/>
+                    <Label Content="MsgType（报文类型） (Hex):"/>
+                    <TextBox x:Name="txtMsgType" Text="01" Width="60" VerticalAlignment="Center"/>
+
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+
+                    <Label Content="SubType（子类型） (Hex):"/>
+                    <TextBox x:Name="txtSubType" Text="01" Width="60" VerticalAlignment="Center"/>
+                    <Label Content="Signal Type:"/>
+                    <Label Content="Value:"/>
+                    <TextBox x:Name="txtValue" Text="EB 92 10 45 45 34 78 90" MinWidth="100" MaxWidth="700" Width="AUTO" VerticalAlignment="Center"/>
+                    <Button Content="Send" Click="SendManualMessage_Click" Margin="5,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Details -->
+        <GroupBox Grid.Row="1" Header="Details" Margin="5">
+            <TextBox Text="{Binding DetailsText}" IsReadOnly="True" TextWrapping="Wrap" Margin="10" Background="White"/>
+        </GroupBox>
+    </Grid>
+</Window>
